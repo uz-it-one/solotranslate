@@ -1,4 +1,4 @@
-// Phase 1: engine layer integration tests (offscreen host + worker pool).
+// Engine layer integration tests (offscreen host + worker pool).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { launchWithExtension } from "./browser.mjs";
@@ -12,7 +12,7 @@ after(async () => ctx?.close());
 
 const ev = (fn, arg) => h.evaluate(fn, arg);
 
-test("engine settings follow the D3/D13 worker-count rule (no benchmark)", async () => {
+test("engine settings follow the auto worker-count rule", async () => {
   const r = await ev(() => t.engineSettings());
   assert.equal(r.ok, true);
   assert.ok(r.settings.workerCount >= 1 && r.settings.workerCount <= 6);

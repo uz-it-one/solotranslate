@@ -1,20 +1,29 @@
-// Shared Playwright launcher: Chromium (headful by default; HEADLESS=1 to
-// override) with the test build of the extension loaded.
+// Shared Playwright launcher: Playwright's bundled Chromium (install it with
+// `npm run test:setup`), headful by default (HEADLESS=1 for headless), with
+// the test build of the extension loaded. CHROME_PATH selects another
+// Chromium-based browser that still accepts --load-extension.
 import { chromium } from "playwright-core";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 import { build } from "../../scripts/build.mjs";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
-export const CHROME = process.env.CHROME_PATH || "/Applications/Chromium.app/Contents/MacOS/Chromium";
+export const CHROME = process.env.CHROME_PATH || undefined;
+const HEADLESS = !!process.env.HEADLESS;
+
+/**
+ * Bundled Chromium through the "chromium" channel: unlike the default
+ * headless shell, it loads extensions in headless mode too.
+ */
+const browserChoice = () => (CHROME ? { executablePath: CHROME } : { channel: "chromium" });
 
 export async function launchWithExtension({ profile = "e2e" } = {}) {
   const extDir = await build({ testBuild: true, out: path.join(ROOT, "build/extension-test") });
   const userDataDir = path.join(ROOT, `.cache/profile-${profile}`);
   await rm(userDataDir, { recursive: true, force: true });
   const ctx = await chromium.launchPersistentContext(userDataDir, {
-    executablePath: CHROME,
-    headless: !!process.env.HEADLESS,
+    ...browserChoice(),
+    headless: HEADLESS,
     viewport: { width: 1280, height: 900 },
     args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, "--no-first-run"],
   });
@@ -69,7 +78,8 @@ export async function launchWithActiveTabOnly({ profile = "activetab", port = 93
   const extDir = await build({ testBuild: true, out: path.join(ROOT, "build/extension-activetab"), grantAllUrls: false });
   const userDataDir = path.join(ROOT, `.cache/profile-${profile}`);
   await rm(userDataDir, { recursive: true, force: true });
-  const proc = spawn(CHROME, [
+  const proc = spawn(CHROME ?? chromiumCdp.executablePath(), [
+    ...(HEADLESS ? ["--headless=new"] : []),
     `--user-data-dir=${userDataDir}`, `--remote-debugging-port=${port}`, "--enable-unsafe-extension-debugging",
     `--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, "--no-first-run", "--no-default-browser-check", "about:blank",
   ], { stdio: "ignore" });

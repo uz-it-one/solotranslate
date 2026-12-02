@@ -131,7 +131,7 @@ async function renderSettings() {
   );
   $("target").value = settings.targetLanguage;
 
-  // D13: the user chooses; "auto" shows the count derived from cores and
+  // The user chooses; "auto" shows the count derived from cores and
   // memory, which does not depend on the saved settings, so it is read once.
   if (autoWorkers === null) {
     const { settings: engine } = await sw({ type: MSG.GET_ENGINE_SETTINGS });

@@ -78,7 +78,7 @@ export const Services = {
 };
 
 /*
- * Engine capacity (CHROME-PORT, decision D3): Firefox keeps at most ~2 requests
+ * Engine capacity (CHROME-PORT): Firefox keeps at most ~2 requests
  * in flight for its single engine worker. The Chrome engine is a pool of
  * `workerCount` workers that batch requests, so the scheduler keeps more in
  * flight. The engine reports its capacity in GetEngineStatusResponse.

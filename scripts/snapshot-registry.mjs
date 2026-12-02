@@ -1,5 +1,5 @@
 // Write a slim snapshot of the Remote Settings model registry, bundled as a
-// fallback for when the live registry is unreachable (plan §2 decision 6).
+// fallback for when the live registry is unreachable.
 // Usage: NODE_USE_ENV_PROXY=1 node scripts/snapshot-registry.mjs
 import { writeFile } from "node:fs/promises";
 import path from "node:path";

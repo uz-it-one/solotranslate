@@ -226,7 +226,7 @@ export class EngineHost {
   acceptPort(port) {
     const portId = `p${this.portSeq++}`;
     // The cache key is the requesting frame's origin as reported by Chrome,
-    // never a value supplied by the page (decision D7).
+    // never a value supplied by the page, so caches stay per origin.
     const cacheKey = port.sender?.origin ?? (port.sender?.url ? new URL(port.sender.url).origin : `port:${portId}`);
     const state = { port, key: null, sourceLanguage: null, targetLanguage: null, cacheKey };
     this.ports.set(portId, state);

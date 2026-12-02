@@ -236,7 +236,7 @@ class BergamotEngine {
     );
     this.cacheSize = cacheSize;
     /**
-     * CHROME-PORT (decision D7): upstream uses one BlockingService with the
+     * CHROME-PORT: upstream uses one BlockingService with the
      * sentence cache disabled, because a cache shared across frames/origins
      * could leak translations between them (mozilla/firefox-translations#288).
      * Here each cache key (the requesting frame's origin, assigned by the

@@ -44,7 +44,7 @@ async function loadBundled(file) {
   return { ...(await (await fetch(chrome.runtime.getURL(`vendor/${file}`))).json()), source: "snapshot" };
 }
 
-/** Mozilla's public bucket index (decision D6), cached like the registry. */
+/** Mozilla's public model bucket index, cached like the registry. */
 async function getModelsIndex({ force = false } = {}) {
   const { [INDEX_CACHE_KEY]: cached } = await chrome.storage.local.get(INDEX_CACHE_KEY);
   if (!force && cached && Date.now() - cached.fetchedAt < TTL_MS) {

@@ -14,14 +14,14 @@ Bergamot for Chrome brings Firefox's on-device translation to Chrome. The Bergam
 
 ## Chrome Web Store
 
-[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: replace EXTENSION_ID with the real ID once published -->
+[![Install from the Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: replace EXTENSION_ID with the real ID once published -->
 
 ## Build guide
 
 ### Requirements
 
 - Node.js 24 or later, npm
-- For tests: a [Chromium](https://www.chromium.org/getting-involved/download-chromium/)-based browser and the `zstd` command-line tool
+- Browser for tests: Playwright's bundled Chromium (install it with `npm run test:setup`)
 
 ### Build and install
 
@@ -109,12 +109,13 @@ Open each part's DevTools from the extension's card in `chrome://extensions`.
 ### Automated tests
 
 ```sh
+npm run test:setup                                      # install Playwright's bundled Chromium (once)
 npm run fetch-test-models -- en-ko ko-en en-ja ja-en   # download test language packs into models-cache/
 npm test                                                # unit tests + port check + browser tests
 ```
 
-- Browser tests run Chromium through Playwright.
-- Set the Chromium path with `CHROME_PATH`. The default is `/Applications/Chromium.app/Contents/MacOS/Chromium`.
+- Browser tests run Playwright's bundled Chromium (Chrome for Testing). Playwright installs the build for your operating system.
+- To test with another Chromium-based browser, set `CHROME_PATH` to its executable.
 - Add `HEADLESS=1` for a headless run.
 - The tests cover features, the translation pipeline and security checks.
 

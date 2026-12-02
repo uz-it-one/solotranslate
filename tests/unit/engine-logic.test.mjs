@@ -6,7 +6,7 @@ import { estimateWords } from "../../extension/src/offscreen/engine-pool.js";
 
 const GB = 1024 ** 3;
 
-test("auto worker count: CPU, memory and the cap of 6 (D3)", () => {
+test("auto worker count: CPU, memory and the cap of 6", () => {
   const s = DEFAULT_SETTINGS;
   assert.equal(computeWorkerCount(s, { hardwareConcurrency: 12, totalRamBytes: 64 * GB }), 6);
   assert.equal(computeWorkerCount(s, { hardwareConcurrency: 4, totalRamBytes: 64 * GB }), 2);

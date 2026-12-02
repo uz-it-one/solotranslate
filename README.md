@@ -14,14 +14,14 @@ Bergamot for Chrome은 Firefox의 온디바이스 번역 기능을 Chrome으로 
 
 ## Chrome 웹 스토어
 
-[Chrome 웹 스토어에서 설치하기](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: 웹 스토어 배포 후 EXTENSION_ID를 실제 ID로 교체 -->
+[![Chrome 웹 스토어에서 설치하기](https://img.shields.io/badge/Chrome%20%EC%9B%B9%20%EC%8A%A4%ED%86%A0%EC%96%B4-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: 웹 스토어 배포 후 EXTENSION_ID를 실제 ID로 교체 -->
 
 ## 빌드 가이드
 
 ### 준비
 
 - Node.js 24 이상, npm
-- 테스트용 [Chromium](https://www.chromium.org/getting-involved/download-chromium/) 기반 브라우저 및 `zstd` 명령줄 도구
+- 테스트용 브라우저: Playwright 내장 Chromium (`npm run test:setup`으로 설치)
 
 ### 빌드와 설치
 
@@ -109,12 +109,13 @@ await t.saveSettings({ mockEngine: true });                             // mock 
 ### 자동 테스트
 
 ```sh
+npm run test:setup                                      # 테스트용 Playwright 내장 Chromium 설치 (처음 한 번)
 npm run fetch-test-models -- en-ko ko-en en-ja ja-en   # 테스트용 언어팩을 models-cache/에 내려받기
 npm test                                                # 단위 테스트 + 포팅 변경점 검사 + 브라우저 테스트
 ```
 
-- 브라우저 테스트는 Playwright로 Chromium을 실행합니다.
-- Chromium 경로는 `CHROME_PATH`로 지정하며, 기본값은 `/Applications/Chromium.app/Contents/MacOS/Chromium`입니다.
+- 브라우저 테스트는 Playwright 내장 Chromium(Chrome for Testing)으로 실행합니다. Playwright가 운영체제에 맞는 브라우저를 설치합니다.
+- 다른 Chromium 기반 브라우저로 테스트하려면 `CHROME_PATH`에 실행 파일 경로를 지정합니다.
 - 헤드리스 모드로 실행하려면 `HEADLESS=1`을 붙입니다.
 - 테스트는 기능, 번역 파이프라인, 보안 검증으로 구성됩니다.
 

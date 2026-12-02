@@ -1,4 +1,4 @@
-// Phase 2: registry + downloads against the real Mozilla registry/CDN.
+// Registry and downloads against the real Mozilla registry/CDN.
 // Downloads the smallest language (~28 MB) once.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -24,7 +24,7 @@ test("language list comes from the live registry with install states", async () 
   assert.equal(ko.state, "not-installed");
   assert.ok(ko.downloadSize > 50e6);
   assert.ok(ko.toPivot && ko.fromPivot);
-  // D6: the shipped hr→en model is not in Mozilla's public bucket: target-only.
+  // The shipped hr→en model is not in Mozilla's public bucket: target-only.
   const hr = r.languages.find(l => l.language === "hr");
   assert.deepEqual([hr.toPivot, hr.fromPivot], [false, true]);
   assert.ok(r.languages.find(l => l.language === "zh-Hant")?.toPivot, "zh-Hant resolved via bucket alias");
@@ -45,7 +45,7 @@ test("download, use and delete a language (ro)", async () => {
   const list = await sw({ type: M.LIST_LANGUAGES });
   assert.equal(list.languages.find(l => l.language === "ro").state, "installed");
   const files = await ev(() => t.listInstalledFiles());
-  assert.ok(files.some(f => f.sourceLanguage === "ro" && f.fileType === "lex"), "lex files are installed (D5)");
+  assert.ok(files.some(f => f.sourceLanguage === "ro" && f.fileType === "lex"), "lex files are installed");
 
   const pair = await sw({ type: M.GET_PAIR_STATUS, sourceLanguage: "ro", targetLanguage: "en" });
   assert.deepEqual([pair.installed, pair.pivot], [true, false]);

@@ -1,8 +1,8 @@
 // Build the extension into build/extension (or build/extension-test with --test).
 // --test adds test-only pages (tests/harness) and clones local models from
-// models-cache/ (APFS clone, no extra disk) so tests can install them.
+// models-cache/ (copy-on-write clones where supported) so tests can install them.
 import { cp, rm, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
+import { constants } from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 
@@ -67,7 +67,8 @@ export async function build({ testBuild = test, out = OUT, grantAllUrls = true }
     await mkdir(path.join(out, "test/models"), { recursive: true });
     for (const d of await readdir(cache, { withFileTypes: true }).catch(() => [])) {
       if (d.isDirectory() && d.name !== "corpus") {
-        execFileSync("cp", ["-c", "-R", path.join(cache, d.name), path.join(out, "test/models", d.name)]);
+        // Copy-on-write clone where the file system supports it (APFS, Btrfs).
+        await cp(path.join(cache, d.name), path.join(out, "test/models", d.name), { recursive: true, mode: constants.COPYFILE_FICLONE });
       }
     }
   }

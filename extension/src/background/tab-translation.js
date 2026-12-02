@@ -96,7 +96,7 @@ export async function translateTab({ tabId, sourceLanguage, targetLanguage, logL
   if (top && !top.ok && top.error !== "already-translated") {
     setBadge(tabId, "error");
   } else if (top) {
-    // Remember the translation so it continues on this site (D12).
+    // Remember the translation so it continues on this site (tab-session.js).
     const origin = await tabOrigin(tabId);
     if (origin) {
       await setTabSession(tabId, { origin, sourceLanguage, targetLanguage });
@@ -147,7 +147,7 @@ export { MSG };
 
 /**
  * Called when a document in the tab finished loading. If the tab has a
- * translation session for this origin, translate the new page too (D12).
+ * translation session for this origin, translate the new page too.
  *
  * @returns {Promise<boolean>} true if the session handled this page
  */

@@ -30,4 +30,6 @@
 
 ### Development
 - Ported Firefox files are regenerated from `upstream/firefox/` with `scripts/port-upstream.mjs`. `npm run check:port` reports drift.
-- Tests cover functionality, the translation pipeline and security: unit tests (Node) and browser tests (Playwright with Chromium).
+- Tests cover functionality, the translation pipeline and security: unit tests (Node) and browser tests (Playwright).
+- Browser tests run on Playwright's bundled Chromium. `npm run test:setup` installs it, headful by default, and `HEADLESS=1` runs headless. `CHROME_PATH` selects another Chromium-based browser.
+- Build and test scripts use Node.js APIs only: copy-on-write file copies, and the built-in zstd for test language packs.

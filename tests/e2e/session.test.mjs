@@ -1,4 +1,4 @@
-// D12: a translation continues while the user moves between pages of the same
+// A translation continues while the user moves between pages of the same
 // site. Runs with production permissions (activeTab only, no <all_urls>).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";

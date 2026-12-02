@@ -3,30 +3,30 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /*
- * Settings defaults and derived engine sizing (decisions D2/D3).
+ * Settings defaults and derived engine sizing.
  * Persisted values live in chrome.storage.local under "settings".
  */
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  /** "auto" or a positive integer chosen by the user (D13: back to a user setting). */
+  /** "auto" or a positive integer chosen by the user on the options page. */
   workerCount: "auto",
-  /** Upper bound for "auto" (user decision D3). */
+  /** Upper bound for "auto". */
   maxAutoWorkers: 6,
   /** Engine pools are closed after this much idle time. */
   idleTimeoutMs: 5 * 60 * 1000,
   /** At most this many language-pair pools stay alive at once. */
   maxPools: 2,
-  /** Word budget of an engine batch (D0 "Batching"). */
+  /** Word budget of an engine batch. */
   batchWordBudget: 1024,
-  /** Page-side requests kept in flight per engine worker (Phase 5 tuning). */
+  /** Page-side requests kept in flight per engine worker. */
   requestsInFlightPerWorker: 4,
-  /** Bergamot sentence cache entries per worker and origin (D7; 0 = off as in Firefox). */
+  /** Bergamot sentence cache entries per worker and origin (0 = off, as in Firefox). */
   engineCacheSize: 8192,
   /** Start workers 2..N when worker 1 is ready ("ready") or after the first response ("first-response"). */
   stagedStart: "first-response",
-  /** Marian workspace in MB (D0: no measurable effect; upstream value). */
+  /** Marian workspace in MB (upstream value). */
   workspace: 128,
-  /** Model architecture preference (user decision D2). */
+  /** Model architecture preference ("base", as in Firefox desktop). */
   architecture: "base",
   /** Target language; "auto" means the browser UI language. */
   targetLanguage: "auto",
@@ -35,7 +35,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   neverTranslateSites: [],
   alwaysTranslateSites: [],
   alwaysTranslateLanguages: [],
-  /** Remote Settings API base (model records) and Mozilla's public model bucket (D6). */
+  /** Remote Settings API base (model records) and Mozilla's public model bucket. */
   registryBaseUrl: "https://firefox.settings.services.mozilla.com/v1",
   modelsBaseUrl: "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data",
   // DEBUG-BEGIN (test/dev builds only; scripts/build.mjs strips DEBUG blocks from release builds)
@@ -44,11 +44,11 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // DEBUG-END
 });
 
-/** Estimated memory of one `base` engine worker (D0: ~470 MB measured). */
+/** Estimated memory of one `base` engine worker. */
 export const WORKER_MEMORY_BYTES = 500 * 1024 * 1024;
 
 /**
- * Number of engine workers for a direct language pair (D3, D13). "auto" is
+ * Number of engine workers for a direct language pair. "auto" is
  * derived from static facts only (logical cores, installed memory); nothing
  * is benchmarked.
  *
@@ -71,7 +71,7 @@ export function computeWorkerCount(settings, hw) {
 
 /**
  * Pivot pairs hold two models per worker, so use about 2/3 of the workers to
- * keep peak memory comparable (D3).
+ * keep peak memory comparable.
  *
  * @param {number} workerCount
  */
@@ -79,9 +79,9 @@ export function computePivotWorkerCount(workerCount) {
   return Math.max(1, Math.floor((workerCount * 2) / 3));
 }
 
-// Pages are always translated in full ("content-eager"; D11).
+// Pages are always translated in full ("content-eager").
 
-/** Settings removed in later versions (D11); ignored if still stored. */
+/** Settings from earlier development versions; ignored if still stored. */
 const OBSOLETE_KEYS = ["translationsMode"];
 
 /**

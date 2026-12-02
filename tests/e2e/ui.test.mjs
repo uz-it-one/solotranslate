@@ -1,4 +1,4 @@
-// Phase 4: popup, options (language manager, settings), always-translate.
+// Popup, options (language manager, settings), always-translate.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -83,7 +83,7 @@ test("options: language list, search, download and delete", async () => {
   await opt.close();
 });
 
-test("options: settings are saved; worker count is a user choice (D13), no mode setting (D11)", async () => {
+test("options: settings are saved; worker count is a user choice, no mode setting", async () => {
   const opt = await ctx.newPage();
   await opt.goto(`chrome-extension://${extId}/src/ui/options.html`);
   await opt.waitForSelector("#workers option", { state: "attached" });

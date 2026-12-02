@@ -192,7 +192,7 @@ $("swap").addEventListener("click", () => {
 $("translate").addEventListener("click", translate);
 $("original").addEventListener("click", async () => {
   // Like Firefox, restoring the original means reloading the page. End the
-  // site session first, or the reload would be translated again (D12).
+  // site session first, or the reload would be translated again.
   await sw({ type: MSG.CLEAR_TAB_SESSION, tabId });
   await chrome.tabs.reload(tabId);
   window.close();

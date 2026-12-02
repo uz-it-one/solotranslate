@@ -1,4 +1,4 @@
-// Build-time resolver (decision D6): for model pairs whose shipped export is
+// Build-time resolver: for model pairs whose shipped export is
 // not listed in the bucket index, search the public bucket for the export
 // whose model file decompresses to the Remote Settings record's hash, then
 // verify every file of that export the same way. Writes

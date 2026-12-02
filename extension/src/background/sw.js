@@ -25,7 +25,7 @@ async function getTotalRamBytes() {
 
 async function getEngineSettings() {
   const settings = await loadSettings();
-  // D13: the user's choice; "auto" uses cores and installed memory only.
+  // The user's choice; "auto" uses cores and installed memory only.
   const hw = { hardwareConcurrency: navigator.hardwareConcurrency, totalRamBytes: await getTotalRamBytes() };
   const workerCount = computeWorkerCount(settings, hw);
   return {
@@ -299,7 +299,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, change, tab) => {
   if (change.status !== "complete") {
     return;
   }
-  // D12: keep translating while the user moves around the same site.
+  // Keep translating while the user moves around the same site.
   try {
     if (await continueTabSession(tabId)) {
       return;

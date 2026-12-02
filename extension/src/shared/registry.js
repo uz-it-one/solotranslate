@@ -19,9 +19,9 @@
  *     an expression it cannot parse are excluded.
  *   - The environment is "desktop release": OS is the desktop OS (never
  *     "Android"), channel is "release". This selects the same records as
- *     Firefox desktop release (decision D2).
- *   - The lexical shortlist ("lex") records are KEPT (decision D5; Firefox's
- *     default pref drops them).
+ *     Firefox desktop release.
+ *   - The lexical shortlist ("lex") records are KEPT, which speeds up the
+ *     engine (Firefox's default pref drops them).
  *   - The pivot check runs always (upstream: debug builds only).
  */
 
@@ -32,7 +32,7 @@ export const LANGUAGE_MODEL_MAJOR_VERSION_MAX = 3;
 export const DEFAULT_REGISTRY_BASE = "https://firefox.settings.services.mozilla.com/v1";
 /**
  * Mozilla's public model bucket (documented in mozilla/translations README,
- * MPL-2.0). Decision D6: the Remote Settings attachment CDN rejects Chrome
+ * MPL-2.0). The Remote Settings attachment CDN rejects Chrome
  * user agents (HTTP 406), so file bytes come from here; selection and hash
  * verification still use the Remote Settings records.
  */
@@ -287,7 +287,7 @@ export function gcsPairKey(sourceLanguage, targetLanguage) {
 }
 
 /**
- * CHROME-PORT (D6): attach a download location from Mozilla's public bucket
+ * CHROME-PORT: attach a download location from Mozilla's public bucket
  * to each selected record. A pair's export directory is found by matching the
  * Remote Settings model's decompressedHash with the bucket index's
  * `files.model.uncompressedHash`. The index lists only current exports; pairs

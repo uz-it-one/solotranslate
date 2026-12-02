@@ -1,4 +1,4 @@
-// D7: the Bergamot sentence cache never serves one origin's translations to
+// The Bergamot sentence cache never serves one origin's translations to
 // another. Needs local models (models-cache/en-ko-base); skipped otherwise.
 import { test } from "node:test";
 import assert from "node:assert/strict";

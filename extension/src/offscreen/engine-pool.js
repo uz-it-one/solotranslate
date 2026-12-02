@@ -7,8 +7,8 @@
  *
  * Replaces Firefox's single TranslationsEngine worker per language pair
  * (toolkit/components/translations/content/translations-engine.sys.mjs).
- * Chrome has no mozIntGemm, so throughput comes from parallel workers instead
- * (decisions D0/D3).
+ * Chrome lacks Firefox's native int8 GEMM (mozIntGemm), so throughput comes
+ * from parallel workers instead.
  *
  * - Staged start: worker #1 starts alone and reports "ready"; the remaining
  *   workers start after the first response is delivered, so model loading does
@@ -17,7 +17,7 @@
  *   different ports (frames/tabs) are interleaved round-robin. Requests that
  *   are still queued can be cancelled or discarded at no cost.
  * - The first batch is always a single request; later batches fill a word
- *   budget (D0 "Batching").
+ *   budget (settings.batchWordBudget).
  * - Crash isolation: a fatal worker error requeues the batch's requests as
  *   "suspect" (each translated alone on a fresh worker). A suspect request that
  *   fails again is answered with an error (the page keeps the original text).
@@ -32,7 +32,7 @@
  * @property {string} sourceText
  * @property {boolean} isHTML
  * @property {number} words
- * @property {string} cacheKey Origin of the requesting frame (D7).
+ * @property {string} cacheKey Origin of the requesting frame (sentence cache key).
  * @property {number} epoch Port epoch at enqueue time; bumped by discard().
  * @property {boolean} [suspect]
  * @property {(targetText: string) => void} resolve
@@ -313,7 +313,7 @@ export class EnginePool {
     if (!ports.length) {
       return null;
     }
-    // Cache affinity (D7): start with a port whose origin this worker's cache
+    // Cache affinity: start with a port whose origin this worker's cache
     // already holds, so its cache is not wiped by an origin switch.
     const preferred = ports.findIndex(p => this.queues.get(p)[0].cacheKey === worker?.lastCacheKey);
     if (preferred !== -1) {
@@ -336,7 +336,7 @@ export class EnginePool {
         if (batch.length && words + queue[0].words > budget) {
           continue;
         }
-        // A batch never mixes cache keys (origins), see D7.
+        // A batch never mixes cache keys (origins): caches are per origin.
         if (batch.length && queue[0].cacheKey !== batch[0].cacheKey) {
           continue;
         }
@@ -472,7 +472,7 @@ export class EnginePool {
     this.workers = [];
   }
 
-  /** Diagnostics for the UI and the perf harness. */
+  /** Diagnostics for the UI, tests and DevTools. */
   snapshot() {
     return {
       key: this.key,

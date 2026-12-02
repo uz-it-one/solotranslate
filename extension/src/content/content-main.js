@@ -108,7 +108,7 @@ function main() {
       () => reportFirstVisibleChange(),
       translationsCache,
       // isFindBarOpen = true puts upstream in "content-eager" mode: the whole
-      // page is translated, visible content first (always, decision D11).
+      // page is translated, visible content first. This port always uses it.
       true,
       isTopFrame ? null : innerWindowId % 1000
     );

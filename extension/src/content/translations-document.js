@@ -9,7 +9,7 @@
  * Changes (each marked CHROME-PORT in the code):
  *   - Firefox globals (ChromeUtils, Cu, Services, AppConstants, lazy.*) come from ./shims.js.
  *   - Gecko-only DOM properties are polyfilled in the isolated world by ./dom-polyfills.js.
- *   - ACTIVE_REQUEST_THRESHOLD follows the engine's worker count (decision D3; Firefox uses 1 for one worker).
+ *   - ACTIVE_REQUEST_THRESHOLD follows the engine's worker count (Firefox uses 1 for one worker).
  */
 // CHROME-PORT: Firefox globals are provided by shims.
 import { AppConstants, ChromeUtils, Cu, Services } from "./shims.js";

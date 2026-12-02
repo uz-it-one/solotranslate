@@ -14,14 +14,14 @@ Bergamot for Chrome は、Firefox のオンデバイス翻訳機能を Chrome �
 
 ## Chrome ウェブストア
 
-[Chrome ウェブストアからインストール](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: ウェブストア公開後に EXTENSION_ID を実際の ID に置き換える -->
+[![Chrome ウェブストアからインストール](https://img.shields.io/badge/Chrome%20%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B9%E3%83%88%E3%82%A2-%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/EXTENSION_ID) <!-- TODO: ウェブストア公開後に EXTENSION_ID を実際の ID に置き換える -->
 
 ## ビルドガイド
 
 ### 必要なもの
 
 - Node.js 24 以降、npm
-- テスト用の [Chromium](https://www.chromium.org/getting-involved/download-chromium/) ベースのブラウザと `zstd` コマンドラインツール
+- テスト用ブラウザ: Playwright 内蔵の Chromium（`npm run test:setup` でインストール）
 
 ### ビルドとインストール
 
@@ -109,12 +109,13 @@ await t.saveSettings({ mockEngine: true });                             // モ�
 ### 自動テスト
 
 ```sh
+npm run test:setup                                      # テスト用に Playwright 内蔵の Chromium をインストール（初回のみ）
 npm run fetch-test-models -- en-ko ko-en en-ja ja-en   # テスト用の言語パックを models-cache/ にダウンロード
 npm test                                                # 単体テスト + 移植変更点のチェック + ブラウザテスト
 ```
 
-- ブラウザテストは Playwright で Chromium を起動します。
-- Chromium のパスは `CHROME_PATH` で指定します。既定値は `/Applications/Chromium.app/Contents/MacOS/Chromium` です。
+- ブラウザテストは Playwright 内蔵の Chromium（Chrome for Testing）で実行します。Playwright が OS に合ったブラウザをインストールします。
+- 別の Chromium ベースのブラウザでテストするには、`CHROME_PATH` に実行ファイルのパスを指定します。
 - ヘッドレスモードで実行するには `HEADLESS=1` を付けます。
 - テストは機能、翻訳パイプライン、セキュリティの検証で構成されています。
 

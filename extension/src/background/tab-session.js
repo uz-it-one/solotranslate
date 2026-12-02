@@ -3,8 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /*
- * Keep translating while the user moves between pages of the same site
- * (decision D12). A translated tab gets a session { origin, sourceLanguage,
+ * Keep translating while the user moves between pages of the same site.
+ * A translated tab gets a session { origin, sourceLanguage,
  * targetLanguage } in chrome.storage.session; when a new document in that tab
  * finishes loading on the same origin, it is translated with the same target
  * language. A different origin, "Show original" or closing the tab ends it.

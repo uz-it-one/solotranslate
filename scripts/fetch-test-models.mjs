@@ -1,10 +1,10 @@
 // Test fixture helper: download + verify + decompress model files for the
 // given pairs into models-cache/<src>-<trg>-<architecture>/<name>, which the
-// test build installs (tests/harness). Uses the zstd CLI.
+// test build installs (tests/harness). Needs Node.js 24+ (built-in zstd).
 // Usage: node scripts/fetch-test-models.mjs en-ko ja-en [--arch base|base-memory|tiny|desktop]
 import { createHash } from "node:crypto";
 import { mkdir, writeFile, readFile, access } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
+import { zstdDecompressSync } from "node:zlib";
 import path from "node:path";
 
 const RS = "https://firefox.settings.services.mozilla.com/v1";
@@ -48,9 +48,9 @@ for (const pair of pairs) {
     const t0 = Date.now();
     const zst = Buffer.from(await (await fetch(`${CDN}/${r.attachment.location}`)).arrayBuffer());
     if (sha256(zst) !== r.attachment.hash) throw new Error(`hash mismatch ${r.name}`);
-    await writeFile(out + ".zst", zst);
-    execFileSync("zstd", ["-d", "-q", "-f", "--rm", out + ".zst", "-o", out]);
-    if (sha256(await readFile(out)) !== r.decompressedHash) throw new Error(`decompressed hash mismatch ${r.name}`);
+    const raw = zstdDecompressSync(zst);
+    if (sha256(raw) !== r.decompressedHash) throw new Error(`decompressed hash mismatch ${r.name}`);
+    await writeFile(out, raw);
     console.log(`got  ${pair} ${r.name} ${(zst.length / 1e6).toFixed(1)}MB in ${Date.now() - t0}ms`);
   }
   await writeFile(path.join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));

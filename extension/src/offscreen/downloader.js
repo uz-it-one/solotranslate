@@ -7,7 +7,7 @@
  * worker's 30 s idle timer). One language = its language→en and en→language
  * records (Firefox: downloadLanguageFiles through the pivot).
  *
- * Bytes come from Mozilla's public model bucket (decision D6), verified
+ * Bytes come from Mozilla's public model bucket (see registry.js), verified
  * against the Remote Settings record (decompressed size + SHA-256) in
  * download.worker.js, and written to OPFS atomically. A file is the unit of
  * retry; installed files are skipped, so re-running a download resumes it.

@@ -32,7 +32,7 @@ for await (const file of walk(out)) {
     problems.push(`remote code reference in ${path.relative(out, file)}`);
   }
   // Debug code (DEBUG blocks: log-level switch, mocked engine, DevTools hooks)
-  // must not ship (D14).
+  // must not ship.
   const debug = text.match(/DEBUG-(BEGIN|END)|\b(MockedEngine|setLogLevel|b4cEngineHost|mockEngine)\b/);
   if (debug) {
     problems.push(`debug code (${debug[0]}) in ${path.relative(out, file)}`);

@@ -12,7 +12,8 @@
     "test": "npm run -s test:unit && npm run -s check:port && npm run -s test:e2e",
     "check:port": "node scripts/port-upstream.mjs --check",
     "package": "node scripts/package.mjs",
-    "fetch-test-models": "node scripts/fetch-test-models.mjs"
+    "fetch-test-models": "node scripts/fetch-test-models.mjs",
+    "test:setup": "playwright-core install --no-shell chromium"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

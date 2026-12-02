@@ -53,7 +53,7 @@ test("language list and per-language records", () => {
   assert.deepEqual(recordsForLanguage(sel, "en"), []);
 });
 
-test("download locations come from Mozilla's public bucket (D6)", async () => {
+test("download locations come from Mozilla's public bucket", async () => {
   const { attachDownloadLocations, DEFAULT_MODELS_BASE } = await import("../../extension/src/shared/registry.js");
   const gcs = JSON.parse(readFileSync(new URL("../../extension/vendor/models-index-snapshot.json", import.meta.url)));
   const sel = selectRecords(snapshot.records, { env });

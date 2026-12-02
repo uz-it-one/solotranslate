@@ -1,4 +1,4 @@
-// Robustness and security scenarios (plan §4 Phase 6). Only light pipeline
+// Robustness and security scenarios. Only light pipeline
 // tests: load tests (long benchmark pages, several engines at once) were
 // removed at the user's request.
 import { test, before, after } from "node:test";

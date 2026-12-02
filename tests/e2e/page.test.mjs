@@ -1,4 +1,4 @@
-// Phase 3: page translation layer (ported TranslationsDocument in a content
+// Page translation layer (ported TranslationsDocument in a content
 // script). DOM behaviour is checked with the mocked engine against Firefox's
 // own test pages and expected outputs (tests/browser/browser_translations_*.js);
 // the real engine is checked on small en/ja/ko fixtures.
