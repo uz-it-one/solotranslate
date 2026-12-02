@@ -1,10 +1,10 @@
-# Bergamot for Chrome
+# solotranslate
 
 **한국어** | [English](README-en.md) | [日本語](README-ja.md)
 
 ## 소개
 
-Bergamot for Chrome은 Firefox의 온디바이스 번역 기능을 Chrome으로 옮긴 확장 프로그램입니다. Bergamot+Marian 번역 엔진이 컴퓨터 안에서 직접 번역하므로, 웹 페이지를 외부로 전송하지 않습니다.
+solotranslate는 Firefox의 온디바이스 번역 기능을 Chrome으로 옮긴 확장 프로그램입니다. Bergamot+Marian 번역 엔진이 컴퓨터 안에서 직접 번역하므로, 웹 페이지를 외부로 전송하지 않습니다.
 
 - 웹 페이지 전체를 번역합니다.
 - 필요한 언어만 골라 내려받습니다. Marian 번역 모델을 사용합니다.

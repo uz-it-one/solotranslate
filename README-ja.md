@@ -1,10 +1,10 @@
-# Bergamot for Chrome
+# solotranslate
 
 [한국어](README.md) | [English](README-en.md) | **日本語**
 
 ## 概要
 
-Bergamot for Chrome は、Firefox のオンデバイス翻訳機能を Chrome に移植した拡張機能です。Bergamot+Marian 翻訳エンジンがコンピューター上で直接翻訳するため、ウェブページを外部に送信しません。
+solotranslate は、Firefox のオンデバイス翻訳機能を Chrome に移植した拡張機能です。Bergamot+Marian 翻訳エンジンがコンピューター上で直接翻訳するため、ウェブページを外部に送信しません。
 
 - ウェブページ全体を翻訳します。
 - 必要な言語だけを選んでダウンロードします。Marian 翻訳モデルを使います。

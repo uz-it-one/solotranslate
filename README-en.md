@@ -1,10 +1,10 @@
-# Bergamot for Chrome
+# solotranslate
 
 [한국어](README.md) | **English** | [日本語](README-ja.md)
 
 ## Introduction
 
-Bergamot for Chrome brings Firefox's on-device translation to Chrome. The Bergamot+Marian translation engine translates directly on your computer, so web pages are never sent anywhere.
+solotranslate brings Firefox's on-device translation to Chrome. The Bergamot+Marian translation engine translates directly on your computer, so web pages are never sent anywhere.
 
 - Translates entire web pages.
 - Download only the languages you need. It uses Marian translation models.

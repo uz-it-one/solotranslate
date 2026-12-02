@@ -2,6 +2,8 @@
 
 ## 0.1.0 — Initial version
 
+The extension is named **solotranslate**; the repository keeps the name `bergamot4chrome`.
+
 ### Translation
 - On-device page translation with the Bergamot/Marian WebAssembly engine, ported from Firefox Translations (MPL-2.0). Page text stays on the device.
 - Whole-page translation, starting with the visible content (Firefox's content-eager mode).
