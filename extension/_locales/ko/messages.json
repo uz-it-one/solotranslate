@@ -128,6 +128,15 @@
   "optWorkersHelp": {
     "message": "엔진 하나는 번역 중 약 0.5GB의 메모리를 사용합니다."
   },
+  "optBuiltinTranslate": {
+    "message": "브라우저 내장 번역 끄기"
+  },
+  "optBuiltinTranslateHelp": {
+    "message": "Chrome의 번역 제안을 끄고 이 확장 프로그램으로 번역합니다. 체크를 해제하면 원래 설정으로 돌아갑니다. 처음 켤 때 Chrome이 권한을 묻습니다."
+  },
+  "optBuiltinLocked": {
+    "message": "이 브라우저의 번역 설정은 관리자 정책이나 다른 확장 프로그램이 관리하고 있어 바꿀 수 없습니다."
+  },
   "optAutomation": {
     "message": "자동 번역"
   },

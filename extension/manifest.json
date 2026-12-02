@@ -18,6 +18,9 @@
     "scripting",
     "contextMenus"
   ],
+  "optional_permissions": [
+    "privacy"
+  ],
   "host_permissions": [
     "https://firefox.settings.services.mozilla.com/*",
     "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/*"

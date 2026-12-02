@@ -184,6 +184,59 @@ $("save").addEventListener("click", async () => {
   setTimeout(() => ($("saved").textContent = ""), 2000);
 });
 
+/* Browser built-in translation -------------------------------------------- */
+
+// chrome.privacy.services.translationServiceEnabled is Chrome's offer to
+// translate pages. While the option is on, this extension holds it at false;
+// turning the option off clears the override (Chrome also clears it when the
+// extension is uninstalled). It needs the optional "privacy" permission, which
+// Chrome only grants from a user gesture, so the checkbox applies at once
+// instead of waiting for "Save".
+const PRIVACY = { permissions: ["privacy"] };
+const OWN_CONTROL = ["controllable_by_this_extension", "controlled_by_this_extension"];
+
+async function builtinTranslateState() {
+  if (!(await chrome.permissions.contains(PRIVACY))) {
+    return { disabledByUs: false, controllable: true };
+  }
+  const { value, levelOfControl } = await chrome.privacy.services.translationServiceEnabled.get({});
+  return {
+    disabledByUs: levelOfControl === "controlled_by_this_extension" && value === false,
+    controllable: OWN_CONTROL.includes(levelOfControl),
+  };
+}
+
+async function renderBuiltinTranslate() {
+  const state = await builtinTranslateState().catch(() => ({ disabledByUs: false, controllable: true }));
+  $("builtin-translate").checked = state.disabledByUs;
+  $("builtin-translate").disabled = !state.controllable;
+  $("builtin-translate-status").textContent = state.controllable ? "" : t("optBuiltinLocked");
+}
+
+$("builtin-translate").addEventListener("change", async event => {
+  const disable = event.target.checked;
+  try {
+    if (disable) {
+      if (!(await chrome.permissions.request(PRIVACY).catch(() => false))) {
+        return;
+      }
+      const setting = chrome.privacy.services.translationServiceEnabled;
+      if (!OWN_CONTROL.includes((await setting.get({})).levelOfControl)) {
+        return;
+      }
+      await setting.set({ value: false });
+    } else if (await chrome.permissions.contains(PRIVACY)) {
+      await chrome.privacy.services.translationServiceEnabled.clear({});
+      // Fails harmlessly where the permission is required (test builds).
+      await chrome.permissions.remove(PRIVACY).catch(() => {});
+    }
+  } finally {
+    await renderBuiltinTranslate();
+  }
+});
+
+renderBuiltinTranslate();
+
 $("search").addEventListener("input", renderLanguages);
 $("installed-only").addEventListener("change", renderLanguages);
 $("refresh").addEventListener("click", () => loadLanguages(true));

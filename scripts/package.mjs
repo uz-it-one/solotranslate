@@ -12,6 +12,7 @@ const manifest = JSON.parse(await readFile(path.join(out, "manifest.json"), "utf
 // --- Policy checks -------------------------------------------------------
 const problems = [];
 if (manifest.host_permissions.includes("<all_urls>")) problems.push("<all_urls> must stay optional");
+if (manifest.permissions.includes("privacy") || !manifest.optional_permissions?.includes("privacy")) problems.push("privacy must stay optional (options toggle)");
 if (!manifest.content_security_policy?.extension_pages?.includes("'wasm-unsafe-eval'")) problems.push("CSP must allow wasm");
 if (/https?:/.test(manifest.content_security_policy.extension_pages)) problems.push("CSP must not allow remote scripts");
 
@@ -57,4 +58,5 @@ const zipSize = (await stat(zip)).size;
 console.log(`checks passed; ${(bytes / 1e6).toFixed(1)} MB unpacked, ${(zipSize / 1e6).toFixed(1)} MB zipped -> ${path.relative(ROOT, zip)}`);
 console.log("permissions:", manifest.permissions.join(", "));
 console.log("host_permissions:", manifest.host_permissions.join(", "));
+console.log("optional_permissions:", (manifest.optional_permissions ?? []).join(", "));
 console.log("optional_host_permissions:", (manifest.optional_host_permissions ?? []).join(", "));

@@ -128,6 +128,15 @@
   "optWorkersHelp": {
     "message": "Each engine uses about 0.5 GB of memory while translating."
   },
+  "optBuiltinTranslate": {
+    "message": "Turn off the browser's built-in translation"
+  },
+  "optBuiltinTranslateHelp": {
+    "message": "Turns off Chrome's offer to translate pages, so this extension handles translation. Unchecking restores the previous setting. Chrome asks for permission the first time."
+  },
+  "optBuiltinLocked": {
+    "message": "This browser's translation setting is managed by a policy or another extension and can't be changed here."
+  },
   "optAutomation": {
     "message": "Automatic translation"
   },

@@ -19,6 +19,7 @@
 - Popup with source and target language, progress and "Show original".
 - Page context menu, the `Alt+Shift+T` shortcut, and a toolbar badge.
 - Options page: language packs, target language, always-translate languages and sites, never-translate sites, engine prewarm, and worker count.
+- Options toggle that turns off Chrome's built-in offer to translate pages (`chrome.privacy.services.translationServiceEnabled`). It uses the optional `privacy` permission, requested when the toggle is first turned on. Turning it off, or uninstalling the extension, restores the browser setting.
 - UI languages: Korean, English and Japanese.
 
 ### Security and privacy

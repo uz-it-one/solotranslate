@@ -10,6 +10,7 @@ Bergamot for Chrome brings Firefox's on-device translation to Chrome. The Bergam
 - Download only the languages you need. It uses Marian translation models.
 - Use the toolbar button, the page's context menu or the `Alt+Shift+T` shortcut.
 - Pages in chosen languages or on chosen sites can be translated automatically as they open.
+- In the settings, you can turn off the browser's built-in translation offer and translate with this extension instead.
 - The UI is available in Korean, English and Japanese.
 
 ## Chrome Web Store

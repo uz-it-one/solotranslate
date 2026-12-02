@@ -61,6 +61,9 @@ export async function build({ testBuild = test, out = OUT, grantAllUrls = true }
     if (grantAllUrls) {
       manifest.host_permissions.push("<all_urls>");
     }
+    // Optional permissions are requested through a prompt tests cannot answer.
+    manifest.permissions.push(...(manifest.optional_permissions ?? []));
+    delete manifest.optional_permissions;
     await writeFile(manifestPath, JSON.stringify(manifest, null, 2));
     await cp(path.join(ROOT, "tests/harness"), path.join(out, "test"), { recursive: true });
     const cache = path.join(ROOT, "models-cache");

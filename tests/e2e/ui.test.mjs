@@ -102,6 +102,28 @@ test("options: settings are saved; worker count is a user choice, no mode settin
   await opt.close();
 });
 
+test("options: the built-in translation toggle holds Chrome's offer off and restores it", async () => {
+  const builtin = () => h.evaluate(() => chrome.privacy.services.translationServiceEnabled.get({}));
+  assert.deepEqual(await builtin(), { levelOfControl: "controllable_by_this_extension", value: true });
+  const opt = await ctx.newPage();
+  await opt.goto(`chrome-extension://${extId}/src/ui/options.html`);
+  await opt.waitForSelector("#builtin-translate:not([disabled])");
+  assert.equal(await opt.isChecked("#builtin-translate"), false);
+
+  await opt.check("#builtin-translate");
+  await opt.waitForFunction(async () => (await chrome.privacy.services.translationServiceEnabled.get({})).value === false);
+  assert.deepEqual(await builtin(), { levelOfControl: "controlled_by_this_extension", value: false });
+
+  // The state comes from the browser setting, so a reload shows it checked.
+  await opt.reload();
+  await opt.waitForFunction(() => document.querySelector("#builtin-translate").checked);
+
+  await opt.uncheck("#builtin-translate");
+  await opt.waitForFunction(async () => (await chrome.privacy.services.translationServiceEnabled.get({})).value === true);
+  assert.deepEqual(await builtin(), { levelOfControl: "controllable_by_this_extension", value: true });
+  await opt.close();
+});
+
 test("always-translate: a Korean page is translated on load", async () => {
   await h.evaluate(() => t.saveSettings({ alwaysTranslateLanguages: ["ko"], targetLanguage: "en" }));
   const page = await ctx.newPage();
