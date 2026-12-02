@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "solotranslate"
+    "message": "Solotranslate"
   },
   "extDescription": {
-    "message": "ウェブページをデバイス上で翻訳します。ページの内容は外部に送信されません。"
+    "message": "外部サーバーへデータを送信せず、デバイス内で完結するプライバシー重視のウェブページ翻訳ツールです。"
   },
   "actionTitle": {
     "message": "このページを翻訳"

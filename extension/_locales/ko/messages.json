@@ -3,7 +3,7 @@
     "message": "solotranslate"
   },
   "extDescription": {
-    "message": "웹 페이지를 기기 안에서 번역합니다. 페이지 내용은 외부로 전송되지 않습니다."
+    "message": "서버 전송 없이 기기에서 직접 번역하는 프라이버시 중심 웹 페이지 번역기입니다."
   },
   "actionTitle": {
     "message": "이 페이지 번역"
