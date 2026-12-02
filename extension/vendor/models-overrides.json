@@ -1,0 +1,7 @@
+{
+  "21d16602a6b21738d2f750e918bc369b01d83e3d11d4ad1f9ce0a9c99599f50c": {
+    "model": "models/az-en/h1-2025_S6Dj2LT9QXyrK9RrrOhhzQ/exported/model.azen.intgemm.alphas.bin.gz",
+    "lex": "models/az-en/h1-2025_S6Dj2LT9QXyrK9RrrOhhzQ/exported/lex.50.50.azen.s2t.bin.gz",
+    "vocab": "models/az-en/h1-2025_S6Dj2LT9QXyrK9RrrOhhzQ/exported/vocab.azen.spm.gz"
+  }
+}

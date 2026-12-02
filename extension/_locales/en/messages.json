@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "Bergamot for Chrome"
+  },
+  "extDescription": {
+    "message": "Translate web pages on your device. No page text leaves your computer."
+  },
+  "actionTitle": {
+    "message": "Translate this page"
+  },
+  "menuTranslatePage": {
+    "message": "Translate this page"
+  },
+  "commandTranslate": {
+    "message": "Translate the current page"
+  },
+  "popupFrom": {
+    "message": "From"
+  },
+  "popupTo": {
+    "message": "Into"
+  },
+  "popupDetected": {
+    "message": "$1 (detected)"
+  },
+  "popupSwap": {
+    "message": "Swap languages"
+  },
+  "popupTranslate": {
+    "message": "Translate"
+  },
+  "popupShowOriginal": {
+    "message": "Show original"
+  },
+  "popupManage": {
+    "message": "Manage languages"
+  },
+  "popupNeedsDownload": {
+    "message": "To translate, download: $1"
+  },
+  "popupDownload": {
+    "message": "Download ($1)"
+  },
+  "popupDownloading": {
+    "message": "Downloading… $1%"
+  },
+  "popupTranslating": {
+    "message": "Translating…"
+  },
+  "popupTranslated": {
+    "message": "Translated in $1 s"
+  },
+  "popupPreparing": {
+    "message": "Preparing the translation engine…"
+  },
+  "popupSameLanguage": {
+    "message": "The page is already in this language."
+  },
+  "popupCannotTranslate": {
+    "message": "This page can't be translated (browser or store pages are protected)."
+  },
+  "popupEngineError": {
+    "message": "The translation engine failed to start."
+  },
+  "popupPrivacy": {
+    "message": "Runs on this device. Page text is never sent anywhere."
+  },
+  "optionsTitle": {
+    "message": "Translation settings"
+  },
+  "optLanguages": {
+    "message": "Languages"
+  },
+  "optLanguagesHelp": {
+    "message": "Download the languages you want to translate from or into. Translations between two languages other than English go through English."
+  },
+  "optSearch": {
+    "message": "Search languages"
+  },
+  "optInstalledOnly": {
+    "message": "Downloaded only"
+  },
+  "stateInstalled": {
+    "message": "Downloaded"
+  },
+  "stateNotInstalled": {
+    "message": "Not downloaded"
+  },
+  "statePartial": {
+    "message": "Incomplete"
+  },
+  "stateUpdate": {
+    "message": "Update available"
+  },
+  "stateTargetOnly": {
+    "message": "Into this language only"
+  },
+  "actionDownload": {
+    "message": "Download"
+  },
+  "actionDelete": {
+    "message": "Delete"
+  },
+  "actionUpdate": {
+    "message": "Update"
+  },
+  "actionCancel": {
+    "message": "Cancel"
+  },
+  "optEnglishNote": {
+    "message": "English is always available once any other language is downloaded."
+  },
+  "optSettings": {
+    "message": "Settings"
+  },
+  "optTarget": {
+    "message": "Translate pages into"
+  },
+  "optBrowserLanguage": {
+    "message": "Browser language ($1)"
+  },
+  "optWorkers": {
+    "message": "Parallel engine instances (more is faster but uses more memory)"
+  },
+  "optWorkersAuto": {
+    "message": "Automatic ($1)"
+  },
+  "optWorkersHelp": {
+    "message": "Each engine uses about 0.5 GB of memory while translating."
+  },
+  "optAutomation": {
+    "message": "Automatic translation"
+  },
+  "optAlwaysLanguages": {
+    "message": "Always translate pages in these languages"
+  },
+  "optAlwaysSites": {
+    "message": "Always translate these sites (one per line)"
+  },
+  "optNeverSites": {
+    "message": "Never translate these sites (one per line)"
+  },
+  "optPrewarm": {
+    "message": "Prepare the engine when a page in a downloaded language opens (translates faster but uses more memory)"
+  },
+  "optPermissionNote": {
+    "message": "Automatic translation needs permission to read pages on all sites."
+  },
+  "optSave": {
+    "message": "Save"
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "optStorage": {
+    "message": "Storage used by language packs: $1"
+  },
+  "optRefresh": {
+    "message": "Check for language pack updates"
+  },
+  "optRegistrySource": {
+    "message": "Language pack list updated $1"
+  },
+  "optRegistryOffline": {
+    "message": "The browser or the language pack repository is offline."
+  },
+  "optAbout": {
+    "message": "About"
+  },
+  "optAboutText": {
+    "message": "Translation runs entirely on this device with the Bergamot engine from Firefox Translations. Models are provided by Mozilla (mozilla/translations) under the MPL-2.0 license and downloaded from Mozilla's public model storage. This extension is not affiliated with Mozilla."
+  },
+  "optDownloadError": {
+    "message": "Download failed: $1"
+  }
+}

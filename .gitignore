@@ -1,0 +1,16 @@
+# Reference checkouts (separate git repos, not part of this project)
+/bergamot-translator/
+/translateLocally/
+/.claude/
+
+node_modules/
+/build/
+/dist/
+# Local-only notes and measurements (may contain machine details)
+/docs/
+/perf-results/
+/.cache/
+*.log
+.DS_Store
+# Downloaded models are never committed
+/models-cache/

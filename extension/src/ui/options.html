@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle"></title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 data-i18n="optionsTitle"></h1>
+  </header>
+  <main>
+    <section aria-labelledby="h-languages">
+      <h2 id="h-languages" data-i18n="optLanguages"></h2>
+      <p class="muted" data-i18n="optLanguagesHelp"></p>
+      <div class="toolbar">
+        <input type="search" id="search" data-i18n-placeholder="optSearch">
+        <label class="check"><input type="checkbox" id="installed-only"> <span data-i18n="optInstalledOnly"></span></label>
+        <button id="refresh" data-i18n="optRefresh"></button>
+      </div>
+      <p class="muted small" id="registry-info"></p>
+      <p class="muted small" data-i18n="optEnglishNote"></p>
+      <ul id="languages" class="languages"></ul>
+      <p class="muted small" id="storage"></p>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings" data-i18n="optSettings"></h2>
+      <div class="field">
+        <label for="target" data-i18n="optTarget"></label>
+        <select id="target"></select>
+      </div>
+      <div class="field">
+        <label for="workers" data-i18n="optWorkers"></label>
+        <select id="workers"></select>
+        <p class="muted small" data-i18n="optWorkersHelp"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-auto">
+      <h2 id="h-auto" data-i18n="optAutomation"></h2>
+      <p class="muted small" data-i18n="optPermissionNote"></p>
+      <div class="field">
+        <span class="field-label" data-i18n="optAlwaysLanguages"></span>
+        <div id="always-languages" class="chips"></div>
+      </div>
+      <div class="field">
+        <label for="always-sites" data-i18n="optAlwaysSites"></label>
+        <textarea id="always-sites" rows="3" spellcheck="false"></textarea>
+      </div>
+      <div class="field">
+        <label for="never-sites" data-i18n="optNeverSites"></label>
+        <textarea id="never-sites" rows="3" spellcheck="false"></textarea>
+      </div>
+      <label class="check"><input type="checkbox" id="prewarm"> <span data-i18n="optPrewarm"></span></label>
+      <div class="save-row">
+        <button id="save" class="primary" data-i18n="optSave"></button>
+        <span id="saved" class="muted small" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about" data-i18n="optAbout"></h2>
+      <p class="muted" data-i18n="optAboutText"></p>
+      <p class="muted small" id="version"></p>
+    </section>
+  </main>
+</body>
+</html>

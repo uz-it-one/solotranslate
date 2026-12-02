@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "Bergamot for Chrome"
+  },
+  "extDescription": {
+    "message": "웹 페이지를 기기 안에서 번역합니다. 페이지 내용은 외부로 전송되지 않습니다."
+  },
+  "actionTitle": {
+    "message": "이 페이지 번역"
+  },
+  "menuTranslatePage": {
+    "message": "이 페이지 번역"
+  },
+  "commandTranslate": {
+    "message": "현재 페이지 번역"
+  },
+  "popupFrom": {
+    "message": "원문 언어"
+  },
+  "popupTo": {
+    "message": "번역 언어"
+  },
+  "popupDetected": {
+    "message": "$1 (감지됨)"
+  },
+  "popupSwap": {
+    "message": "언어 바꾸기"
+  },
+  "popupTranslate": {
+    "message": "번역"
+  },
+  "popupShowOriginal": {
+    "message": "원문 보기"
+  },
+  "popupManage": {
+    "message": "언어 관리"
+  },
+  "popupNeedsDownload": {
+    "message": "번역하려면 다음 언어를 다운로드하세요: $1"
+  },
+  "popupDownload": {
+    "message": "다운로드 ($1)"
+  },
+  "popupDownloading": {
+    "message": "다운로드 중… $1%"
+  },
+  "popupTranslating": {
+    "message": "번역 중…"
+  },
+  "popupTranslated": {
+    "message": "$1초 만에 번역됨"
+  },
+  "popupPreparing": {
+    "message": "번역 엔진 준비 중…"
+  },
+  "popupSameLanguage": {
+    "message": "페이지가 이미 이 언어입니다."
+  },
+  "popupCannotTranslate": {
+    "message": "이 페이지는 번역할 수 없습니다 (브라우저·스토어 페이지는 보호됩니다)."
+  },
+  "popupEngineError": {
+    "message": "번역 엔진을 시작하지 못했습니다."
+  },
+  "popupPrivacy": {
+    "message": "이 기기에서 실행됩니다. 페이지 내용은 어디에도 전송되지 않습니다."
+  },
+  "optionsTitle": {
+    "message": "번역 설정"
+  },
+  "optLanguages": {
+    "message": "언어"
+  },
+  "optLanguagesHelp": {
+    "message": "번역할 언어를 다운로드하세요. 영어가 아닌 두 언어 사이의 번역은 영어를 거쳐 이루어집니다."
+  },
+  "optSearch": {
+    "message": "언어 검색"
+  },
+  "optInstalledOnly": {
+    "message": "다운로드한 언어만"
+  },
+  "stateInstalled": {
+    "message": "다운로드됨"
+  },
+  "stateNotInstalled": {
+    "message": "다운로드되지 않음"
+  },
+  "statePartial": {
+    "message": "다운로드가 완료되지 않음"
+  },
+  "stateUpdate": {
+    "message": "업데이트 있음"
+  },
+  "stateTargetOnly": {
+    "message": "이 언어로 번역만 가능"
+  },
+  "actionDownload": {
+    "message": "내려받기"
+  },
+  "actionDelete": {
+    "message": "삭제"
+  },
+  "actionUpdate": {
+    "message": "업데이트"
+  },
+  "actionCancel": {
+    "message": "취소"
+  },
+  "optEnglishNote": {
+    "message": "다른 언어를 하나라도 다운로드하면 영어는 항상 사용할 수 있습니다."
+  },
+  "optSettings": {
+    "message": "설정"
+  },
+  "optTarget": {
+    "message": "페이지 번역 언어"
+  },
+  "optBrowserLanguage": {
+    "message": "브라우저 언어 ($1)"
+  },
+  "optWorkers": {
+    "message": "엔진 병렬 실행 개수 (높을수록 속도가 빨라지지만 메모리 사용량도 증가합니다)"
+  },
+  "optWorkersAuto": {
+    "message": "자동 ($1)"
+  },
+  "optWorkersHelp": {
+    "message": "엔진 하나는 번역 중 약 0.5GB의 메모리를 사용합니다."
+  },
+  "optAutomation": {
+    "message": "자동 번역"
+  },
+  "optAlwaysLanguages": {
+    "message": "다음 언어의 페이지는 항상 번역"
+  },
+  "optAlwaysSites": {
+    "message": "다음 사이트는 항상 번역 (한 줄에 하나씩)"
+  },
+  "optNeverSites": {
+    "message": "다음 사이트는 번역하지 않음 (한 줄에 하나씩)"
+  },
+  "optPrewarm": {
+    "message": "내려받은 언어의 페이지를 열면 엔진을 미리 준비하기 (번역이 빨라지지만 메모리 사용량이 증가합니다)"
+  },
+  "optPermissionNote": {
+    "message": "자동 번역은 모든 사이트의 페이지를 읽을 권한이 필요합니다."
+  },
+  "optSave": {
+    "message": "저장"
+  },
+  "optSaved": {
+    "message": "저장됨"
+  },
+  "optStorage": {
+    "message": "언어팩이 사용하는 저장 공간: $1"
+  },
+  "optRefresh": {
+    "message": "언어팩 업데이트 확인"
+  },
+  "optRegistrySource": {
+    "message": "언어팩 목록 갱신: $1"
+  },
+  "optRegistryOffline": {
+    "message": "브라우저 또는 언어팩 저장소가 오프라인 상태입니다."
+  },
+  "optAbout": {
+    "message": "정보"
+  },
+  "optAboutText": {
+    "message": "번역은 Firefox Translations의 Bergamot 엔진으로 이 기기 안에서만 이루어집니다. 모델은 Mozilla(mozilla/translations)가 MPL-2.0 라이선스로 제공하며 Mozilla의 공개 모델 저장소에서 다운로드합니다. 이 확장 프로그램은 Mozilla와 관련이 없습니다."
+  },
+  "optDownloadError": {
+    "message": "다운로드 실패: $1"
+  }
+}

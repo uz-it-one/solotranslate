@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "Bergamot for Chrome"
+  },
+  "extDescription": {
+    "message": "ウェブページをデバイス上で翻訳します。ページの内容は外部に送信されません。"
+  },
+  "actionTitle": {
+    "message": "このページを翻訳"
+  },
+  "menuTranslatePage": {
+    "message": "このページを翻訳"
+  },
+  "commandTranslate": {
+    "message": "現在のページを翻訳"
+  },
+  "popupFrom": {
+    "message": "翻訳元"
+  },
+  "popupTo": {
+    "message": "翻訳先"
+  },
+  "popupDetected": {
+    "message": "$1（検出）"
+  },
+  "popupSwap": {
+    "message": "言語を入れ替え"
+  },
+  "popupTranslate": {
+    "message": "翻訳"
+  },
+  "popupShowOriginal": {
+    "message": "原文を表示"
+  },
+  "popupManage": {
+    "message": "言語を管理"
+  },
+  "popupNeedsDownload": {
+    "message": "翻訳するには次の言語をダウンロードしてください: $1"
+  },
+  "popupDownload": {
+    "message": "ダウンロード（$1）"
+  },
+  "popupDownloading": {
+    "message": "ダウンロード中… $1%"
+  },
+  "popupTranslating": {
+    "message": "翻訳中…"
+  },
+  "popupTranslated": {
+    "message": "$1 秒で翻訳しました"
+  },
+  "popupPreparing": {
+    "message": "翻訳エンジンを準備中…"
+  },
+  "popupSameLanguage": {
+    "message": "ページはすでにこの言語です。"
+  },
+  "popupCannotTranslate": {
+    "message": "このページは翻訳できません（ブラウザやストアのページは保護されています）。"
+  },
+  "popupEngineError": {
+    "message": "翻訳エンジンを起動できませんでした。"
+  },
+  "popupPrivacy": {
+    "message": "このデバイス上で動作します。ページの内容はどこにも送信されません。"
+  },
+  "optionsTitle": {
+    "message": "翻訳の設定"
+  },
+  "optLanguages": {
+    "message": "言語"
+  },
+  "optLanguagesHelp": {
+    "message": "翻訳に使う言語をダウンロードしてください。英語以外の言語同士の翻訳は英語を経由します。"
+  },
+  "optSearch": {
+    "message": "言語を検索"
+  },
+  "optInstalledOnly": {
+    "message": "ダウンロード済みのみ"
+  },
+  "stateInstalled": {
+    "message": "ダウンロード済み"
+  },
+  "stateNotInstalled": {
+    "message": "未ダウンロード"
+  },
+  "statePartial": {
+    "message": "不完全"
+  },
+  "stateUpdate": {
+    "message": "更新あり"
+  },
+  "stateTargetOnly": {
+    "message": "この言語への翻訳のみ"
+  },
+  "actionDownload": {
+    "message": "ダウンロード"
+  },
+  "actionDelete": {
+    "message": "削除"
+  },
+  "actionUpdate": {
+    "message": "更新"
+  },
+  "actionCancel": {
+    "message": "キャンセル"
+  },
+  "optEnglishNote": {
+    "message": "他の言語を1つでもダウンロードすると、英語は常に利用できます。"
+  },
+  "optSettings": {
+    "message": "設定"
+  },
+  "optTarget": {
+    "message": "ページの翻訳先"
+  },
+  "optBrowserLanguage": {
+    "message": "ブラウザの言語（$1）"
+  },
+  "optWorkers": {
+    "message": "エンジンの並列実行数（多いほど速くなりますが、メモリ使用量も増えます）"
+  },
+  "optWorkersAuto": {
+    "message": "自動（$1）"
+  },
+  "optWorkersHelp": {
+    "message": "エンジン1つにつき、翻訳中に約0.5GBのメモリを使用します。"
+  },
+  "optAutomation": {
+    "message": "自動翻訳"
+  },
+  "optAlwaysLanguages": {
+    "message": "次の言語のページを常に翻訳"
+  },
+  "optAlwaysSites": {
+    "message": "次のサイトを常に翻訳（1行に1つ）"
+  },
+  "optNeverSites": {
+    "message": "次のサイトは翻訳しない（1行に1つ）"
+  },
+  "optPrewarm": {
+    "message": "ダウンロード済みの言語のページを開いたらエンジンを準備する（翻訳が速くなりますが、メモリ使用量が増えます）"
+  },
+  "optPermissionNote": {
+    "message": "自動翻訳にはすべてのサイトのページを読み取る権限が必要です。"
+  },
+  "optSave": {
+    "message": "保存"
+  },
+  "optSaved": {
+    "message": "保存しました"
+  },
+  "optStorage": {
+    "message": "言語パックの使用容量: $1"
+  },
+  "optRefresh": {
+    "message": "言語パックの更新を確認"
+  },
+  "optRegistrySource": {
+    "message": "言語パック一覧の更新: $1"
+  },
+  "optRegistryOffline": {
+    "message": "ブラウザまたは言語パックのリポジトリがオフラインです。"
+  },
+  "optAbout": {
+    "message": "情報"
+  },
+  "optAboutText": {
+    "message": "翻訳は Firefox Translations の Bergamot エンジンを使い、このデバイス上だけで行われます。モデルは Mozilla（mozilla/translations）が MPL-2.0 ライセンスで提供し、Mozilla の公開モデルストレージからダウンロードされます。この拡張機能は Mozilla とは関係ありません。"
+  },
+  "optDownloadError": {
+    "message": "ダウンロードに失敗しました: $1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/mozilla-firefox/firefox",
+  "revision": "e031e2f9d340859e65a967a863f358e50ca390ab",
+  "path": "toolkit/components/translations",
+  "license": "MPL-2.0",
+  "fileCount": 122
+}

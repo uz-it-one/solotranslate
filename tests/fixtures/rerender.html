@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Re-render test</title></head>
+<body>
+  <div id="app"></div>
+  <script>
+    // Mimics a framework that re-renders its view from state every 300 ms,
+    // overwriting whatever the DOM currently holds (including translations).
+    const render = () => {
+      document.getElementById("app").innerHTML =
+        "<h1>Live dashboard</h1><p>Orders today: <b>42</b>. Everything is running normally.</p>";
+    };
+    render();
+    setInterval(render, 300);
+  </script>
+</body>
+</html>

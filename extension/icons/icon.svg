@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#3b5bdb"/>
+  <path d="M22 30h52a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H48l-16 13V76H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#ffffff"/>
+  <text x="48" y="64" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#3b5bdb">A</text>
+  <path d="M60 52h46a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8h-8v12L84 96H60a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8z" fill="#ffd43b"/>
+  <text x="83" y="86" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#1d2125">가</text>
+</svg>

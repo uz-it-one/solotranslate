@@ -1,0 +1,20 @@
+{
+  "method": "prebuilt",
+  "wasm": {
+    "file": "bergamot-translator.wasm",
+    "sha256": "f38ef807636a7c994afedaab7ff8ffe0d590d21897f05139f747b80fd7bbe926",
+    "size": 4960506,
+    "source": "remote-settings main/translations-wasm-v2",
+    "recordId": "ce71828c-5e7a-4024-8f18-03064bf0b9f0",
+    "version": "4.0",
+    "release": "v0.6.0",
+    "revision": "1de4a085d3a7afb625c51a60aabb5ad298e4059f",
+    "attachmentSha256": "327fcfc7b7e9d95f6fa0844ebf899cfc05469872ef02d3aef5783182839a6255"
+  },
+  "glue": {
+    "file": "bergamot-translator.js",
+    "sha256": "faff1ef6285b0d26f01787776fd49299dfb756ecb9688aa990c250e66797b47d",
+    "source": "https://github.com/mozilla-firefox/firefox@e031e2f9d340859e65a967a863f358e50ca390ab:toolkit/components/translations/bergamot-translator/bergamot-translator.js"
+  },
+  "license": "MPL-2.0"
+}
