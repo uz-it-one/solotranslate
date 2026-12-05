@@ -77,6 +77,12 @@ function main() {
     }, 100);
   }
 
+  // Chrome shows PDFs in its built-in viewer, whose text other extensions
+  // cannot reach: the page itself only holds an <embed>.
+  function isPdfDocument() {
+    return document.contentType === "application/pdf";
+  }
+
   async function translate({ sourceLanguage, targetLanguage, logLevel }) {
     // DEBUG-BEGIN (test/dev builds only; scripts/build.mjs strips DEBUG blocks from release builds)
     if (logLevel) {
@@ -89,6 +95,9 @@ function main() {
     }
     if (translatedDoc) {
       return { ok: false, error: "already-translated" };
+    }
+    if (isPdfDocument()) {
+      return { ok: false, error: "unsupported-pdf" };
     }
     startedAt = performance.now();
     firstVisibleChangeAt = null;
@@ -142,6 +151,10 @@ function main() {
         return false;
       case CONTENT_MSG.DETECT:
         if (!isTopFrame) {
+          return false;
+        }
+        if (isPdfDocument()) {
+          sendResponse({ language: null, unsupported: "pdf" });
           return false;
         }
         detectPageLanguage().then(sendResponse, () => sendResponse({ language: null }));

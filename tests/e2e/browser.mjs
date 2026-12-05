@@ -43,6 +43,12 @@ const FIXTURE_ROOTS = {
   fixtures: path.join(ROOT, "tests/fixtures"),
 };
 
+function contentTypeFor(file) {
+  if (file.endsWith(".html")) return "text/html; charset=utf-8";
+  if (file.endsWith(".pdf")) return "application/pdf";
+  return "application/octet-stream";
+}
+
 /** Serve test pages at https://b4c.test/{upstream,fixtures}/<file>. */
 export async function serveFixtures(ctx) {
   await ctx.route("https://b4c.test/**", async route => {
@@ -59,7 +65,7 @@ export async function serveFixtures(ctx) {
         // Pages that enforce Trusted Types for DOM sinks.
         headers["Content-Security-Policy"] = "require-trusted-types-for 'script'; trusted-types default";
       }
-      await route.fulfill({ status: 200, body, headers, contentType: rest.at(-1).endsWith(".html") ? "text/html; charset=utf-8" : "application/octet-stream" });
+      await route.fulfill({ status: 200, body, headers, contentType: contentTypeFor(rest.at(-1)) });
     } catch {
       await route.fulfill({ status: 404, body: "not found" });
     }

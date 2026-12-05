@@ -48,10 +48,18 @@ function labelDetected() {
   }
 }
 
+let stopTracking = () => {};
+
+function downloadSize(missing) {
+  return missing.reduce((a, l) => a + (languages.find(x => x.language === l)?.downloadSize ?? 0), 0);
+}
+
 async function refreshPair() {
+  stopTracking();
   const sourceLanguage = sourceSelect.value;
   const targetLanguage = targetSelect.value;
   $("download").hidden = true;
+  $("download-progress").hidden = true;
   $("translate").disabled = false;
   showMessage(null);
   if (sourceLanguage === targetLanguage) {
@@ -63,46 +71,89 @@ async function refreshPair() {
   if (!pair.installed) {
     $("translate").disabled = true;
     const missing = pair.missingLanguages;
-    const size = missing.reduce((a, l) => a + (languages.find(x => x.language === l)?.downloadSize ?? 0), 0);
     showMessage(t("popupNeedsDownload", missing.map(languageName).join(", ")));
     $("download").hidden = false;
-    $("download-button").textContent = t("popupDownload", formatBytes(size));
-    $("download-button").onclick = () => download(missing);
+    // A download started earlier (here or on the options page) keeps running
+    // in the background: show its progress instead of the button.
+    const { downloads } = await sw({ type: MSG.DOWNLOAD_STATUS }).catch(() => ({ downloads: [] }));
+    const active = downloads.filter(d => d.state === "downloading" && missing.includes(d.language));
+    if (active.length) {
+      trackDownloads(active);
+      return;
+    }
+    const button = $("download-button");
+    button.textContent = t("popupDownload", formatBytes(downloadSize(missing)));
+    if (!navigator.onLine) {
+      button.disabled = true;
+      showMessage(t("popupOffline"), "error");
+      return;
+    }
+    button.disabled = false;
+    button.onclick = () => download(missing);
     return;
   }
   // Start the engine now so the first translation shows up quickly.
   sw({ type: MSG.PREWARM, sourceLanguage, targetLanguage }).catch(() => {});
 }
 
-async function download(missing) {
-  $("download-button").disabled = true;
+/**
+ * Show the progress of downloads until all of them end, then reload.
+ *
+ * @param {Array<{ language: string, received?: number, total?: number }>} jobs
+ */
+function trackDownloads(jobs) {
+  stopTracking();
+  const progress = new Map(
+    jobs.map(j => [j.language, { received: j.received ?? 0, total: j.total || downloadSize([j.language]) }])
+  );
+  const pending = new Set(progress.keys());
+  const button = $("download-button");
+  button.disabled = true;
   $("download-progress").hidden = false;
-  const done = new Set();
-  const progress = new Map();
-  const total = missing.reduce((a, l) => a + (languages.find(x => x.language === l)?.downloadSize ?? 0), 0) || 1;
+  const render = () => {
+    const values = [...progress.values()];
+    const total = values.reduce((a, p) => a + p.total, 0) || 1;
+    const pct = Math.min(100, Math.round((values.reduce((a, p) => a + p.received, 0) / total) * 100));
+    $("download-progress").firstElementChild.style.width = `${pct}%`;
+    button.textContent = t("popupDownloading", pct);
+  };
   const listener = message => {
-    if (message?.type !== MSG.DOWNLOAD_PROGRESS || !missing.includes(message.state.language)) {
+    const s = message?.type === MSG.DOWNLOAD_PROGRESS ? message.state : null;
+    if (!s || !progress.has(s.language)) {
       return;
     }
-    const s = message.state;
-    progress.set(s.language, s.received);
-    const pct = Math.min(100, Math.round(([...progress.values()].reduce((a, b) => a + b, 0) / total) * 100));
-    $("download-progress").firstElementChild.style.width = `${pct}%`;
-    $("download-button").textContent = t("popupDownloading", pct);
+    progress.set(s.language, { received: s.received ?? 0, total: s.total || progress.get(s.language).total });
+    render();
     if (s.state === "error") {
       showMessage(t("optDownloadError", s.error ?? ""), "error");
     }
     if (s.state !== "downloading") {
-      done.add(s.language);
-      if (done.size === missing.length) {
-        chrome.runtime.onMessage.removeListener(listener);
+      pending.delete(s.language);
+      if (!pending.size) {
+        stopTracking();
         reload();
       }
     }
   };
   chrome.runtime.onMessage.addListener(listener);
+  stopTracking = () => {
+    chrome.runtime.onMessage.removeListener(listener);
+    stopTracking = () => {};
+  };
+  render();
+}
+
+async function download(missing) {
+  trackDownloads(missing.map(language => ({ language })));
   for (const language of missing) {
-    await sw({ type: MSG.DOWNLOAD_LANGUAGE, language }).catch(error => showMessage(String(error.message), "error"));
+    try {
+      await sw({ type: MSG.DOWNLOAD_LANGUAGE, language });
+    } catch (error) {
+      // The download never started, so no progress event will end it.
+      await refreshPair();
+      showMessage(String(error.message), "error");
+      return;
+    }
   }
 }
 
@@ -154,8 +205,9 @@ async function translate() {
 async function reload() {
   const state = await sw({ type: MSG.POPUP_STATE, tabId });
   languages = state.languages;
-  if (state.error) {
-    showMessage(t("popupCannotTranslate"), "error");
+  const unsupported = state.detection?.unsupported === "pdf";
+  if (state.error || unsupported) {
+    showMessage(t(unsupported ? "popupPdfUnsupported" : "popupCannotTranslate"), "error");
     for (const c of [sourceSelect, targetSelect, $("swap"), $("translate")]) {
       c.disabled = true;
     }
@@ -197,6 +249,14 @@ $("original").addEventListener("click", async () => {
   await chrome.tabs.reload(tabId);
   window.close();
 });
+// Going offline or back online changes whether a download can start.
+for (const event of ["online", "offline"]) {
+  addEventListener(event, () => {
+    if (!$("download").hidden && $("download-progress").hidden) {
+      refreshPair();
+    }
+  });
+}
 $("manage").addEventListener("click", event => {
   event.preventDefault();
   chrome.runtime.openOptionsPage();

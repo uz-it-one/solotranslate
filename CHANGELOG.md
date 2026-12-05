@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- Popup: a language pack download that is already running (started from the popup or the options page) shows its progress when the popup opens again. Before, the popup offered the download button again.
+- Popup and options page: offline, the download buttons are disabled and a message asks to connect to the internet. They come back when the browser is online again.
+- PDF pages: the popup says PDFs cannot be translated, and the translate button is disabled. Chrome shows PDFs in its built-in viewer, whose text other extensions cannot reach, so a translation used to "finish" at once without changing anything. The context menu and shortcut open the popup with this message, and same-site sessions skip PDFs without an error badge. Translating PDFs through a bundled pdf.js viewer was considered and left out for now: it adds a few MB and needs file URL access.
+
 ## 0.1.0 — Initial version
 
 The extension is named **solotranslate**; the repository keeps the name `bergamot4chrome`.

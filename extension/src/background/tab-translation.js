@@ -93,7 +93,10 @@ export async function translateTab({ tabId, sourceLanguage, targetLanguage, logL
     )
   );
   const top = results.find(r => r.frameId === 0);
-  if (top && !top.ok && top.error !== "already-translated") {
+  if (top?.error === "unsupported-pdf") {
+    // Nothing to translate; a site session may still continue on later pages.
+    setBadge(tabId, "none");
+  } else if (top && !top.ok && top.error !== "already-translated") {
     setBadge(tabId, "error");
   } else if (top) {
     // Remember the translation so it continues on this site (tab-session.js).
@@ -114,6 +117,9 @@ export async function translateTab({ tabId, sourceLanguage, targetLanguage, logL
 export async function translateTabAutomatically(tabId, { requireAlways = false } = {}) {
   const settings = await loadSettings();
   const detection = await detectTabLanguage(tabId);
+  if (detection?.unsupported) {
+    return { ok: false, reason: `unsupported-${detection.unsupported}` };
+  }
   const sourceLanguage = detection?.language;
   const targetLanguage = await resolveTargetLanguage(settings);
   if (!sourceLanguage) {

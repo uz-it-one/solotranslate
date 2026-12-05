@@ -222,8 +222,8 @@ chrome.runtime.onInstalled.addListener(() => {
 
 async function translateFromGesture(tabId) {
   const result = await translateTabAutomatically(tabId).catch(error => ({ ok: false, reason: String(error?.message ?? error) }));
-  if (!result.ok && result.reason === "models-missing") {
-    // Let the user download the missing languages.
+  if (!result.ok && (result.reason === "models-missing" || result.reason?.startsWith("unsupported-"))) {
+    // The popup offers the missing languages or explains why the page cannot be translated.
     await chrome.action.openPopup?.().catch(() => chrome.runtime.openOptionsPage());
   } else if (!result.ok && result.reason !== "same-language") {
     setBadge(tabId, "error");

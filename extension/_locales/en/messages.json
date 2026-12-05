@@ -59,6 +59,12 @@
   "popupCannotTranslate": {
     "message": "This page can't be translated (browser or store pages are protected)."
   },
+  "popupOffline": {
+    "message": "You're offline. Connect to the internet to download language packs."
+  },
+  "popupPdfUnsupported": {
+    "message": "PDF files can't be translated. Chrome's built-in PDF viewer keeps the text out of reach of extensions."
+  },
   "popupEngineError": {
     "message": "The translation engine failed to start."
   },

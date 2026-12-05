@@ -64,6 +64,56 @@ test("popup: protected pages explain they cannot be translated", async () => {
   await page.close();
 });
 
+test("popup: PDF pages explain that PDFs cannot be translated", async () => {
+  const page = await ctx.newPage();
+  await page.goto("https://b4c.test/fixtures/sample.pdf").catch(() => {});
+  const popup = await openPopupFor("sample.pdf");
+  await popup.waitForSelector("#message:not([hidden])");
+  assert.match(await popup.locator("#message").innerText(), /PDF/);
+  assert.equal(await popup.locator("#translate").isDisabled(), true);
+  assert.equal(await popup.locator("#download").isHidden(), true);
+  await popup.close();
+  await page.close();
+});
+
+test("popup: offline, a missing language cannot be downloaded", async () => {
+  const page = await ctx.newPage();
+  await page.goto("https://b4c.test/upstream/translations-tester-es.html?offline");
+  const popup = await openPopupFor("translations-tester-es.html?offline");
+  await popup.waitForFunction(() => document.querySelector("#source option:checked")?.value === "es");
+  await ctx.setOffline(true);
+  try {
+    await popup.waitForFunction(() => document.querySelector("#download-button")?.disabled && !document.querySelector("#message").hidden);
+    assert.match(await popup.locator("#message").innerText(), /offline|오프라인|オフライン/i);
+  } finally {
+    await ctx.setOffline(false);
+  }
+  await popup.waitForFunction(() => !document.querySelector("#download-button").disabled);
+  await popup.close();
+  await page.close();
+});
+
+test("popup: a download in progress shows its progress, not the button", async () => {
+  const page = await ctx.newPage();
+  await page.goto("https://b4c.test/upstream/translations-tester-es.html?downloading");
+  await h.evaluate(() => chrome.runtime.sendMessage({ type: "b4c:download-language", language: "es" }));
+  try {
+    const popup = await openPopupFor("translations-tester-es.html?downloading");
+    await popup.waitForFunction(() => document.querySelector("#source option:checked")?.value === "es");
+    await popup.selectOption("#target", "en");
+    await popup.waitForFunction(() => !document.querySelector("#download-progress").hidden);
+    assert.equal(await popup.locator("#download-button").isDisabled(), true);
+    assert.match(await popup.locator("#download-button").innerText(), /%/);
+    await popup.close();
+  } finally {
+    await h.evaluate(async () => {
+      await chrome.runtime.sendMessage({ type: "b4c:cancel-download", language: "es" });
+      await chrome.runtime.sendMessage({ type: "b4c:delete-language", language: "es" });
+    });
+  }
+  await page.close();
+});
+
 test("options: language list, search, download and delete", async () => {
   const opt = await ctx.newPage();
   await opt.setViewportSize({ width: 900, height: 1000 });

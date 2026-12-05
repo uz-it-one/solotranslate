@@ -59,6 +59,12 @@
   "popupCannotTranslate": {
     "message": "このページは翻訳できません（ブラウザやストアのページは保護されています）。"
   },
+  "popupOffline": {
+    "message": "オフラインです。言語パックをダウンロードするにはインターネットに接続してください。"
+  },
+  "popupPdfUnsupported": {
+    "message": "PDF ファイルは翻訳できません。Chrome 内蔵の PDF ビューアのテキストには拡張機能からアクセスできません。"
+  },
   "popupEngineError": {
     "message": "翻訳エンジンを起動できませんでした。"
   },

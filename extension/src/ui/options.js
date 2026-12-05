@@ -20,6 +20,7 @@ const STATE_LABEL = {
 };
 
 function renderLanguages() {
+  $("offline").hidden = navigator.onLine;
   const query = $("search").value.trim().toLowerCase();
   const installedOnly = $("installed-only").checked;
   const items = languages
@@ -46,7 +47,7 @@ function renderLanguages() {
       } else {
         if (l.state !== "installed") {
           actions.append(
-            el("button", { class: l.state === "not-installed" ? "" : "primary", onclick: () => startDownload(l.language) },
+            el("button", { class: l.state === "not-installed" ? "" : "primary", disabled: !navigator.onLine, onclick: () => startDownload(l.language) },
               t(l.state === "update-available" ? "actionUpdate" : "actionDownload"))
           );
         }
@@ -101,6 +102,10 @@ async function updateStorage() {
   const bytes = languages.reduce((a, l) => a + (l.installedBytes ?? 0), 0);
   $("storage").textContent = t("optStorage", formatBytes(bytes));
 }
+
+// Downloads need the network: going offline or back online re-renders the buttons.
+addEventListener("online", () => renderLanguages());
+addEventListener("offline", () => renderLanguages());
 
 chrome.runtime.onMessage.addListener(message => {
   if (message?.type === MSG.DOWNLOAD_PROGRESS) {
